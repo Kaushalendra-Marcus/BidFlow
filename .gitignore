@@ -1,10 +1,21 @@
+# Exclude PDFs (assignment briefs, etc.)
+*.pdf
+
 __pycache__/
 *.pyc
 .venv/
+.venv12/
 venv/
 bidflow.db
 *.db
+*.sqlite3
 node_modules/
 dist/
+build/
+.vite/
 .env
+.env.local
 .DS_Store
+.vscode/
+.idea/
+*.log
