@@ -88,7 +88,7 @@ export default function CreateRFQ() {
             <p className="text-[13px] text-secondary mt-0.5">What are you moving, and between which ports?</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
               <div className="sm:col-span-2" data-invalid={errors.title ? true : undefined}>
-                <Field label="RFQ name" required error={errors.title}>
+                <Field label="RFQ name" required error={errors.title} hint="A reference ID (e.g. RFQ-XXXXXX) is generated automatically on creation.">
                   <input value={form.title} onChange={(e) => set("title", e.target.value)} placeholder="e.g. Nhava Sheva → Rotterdam — 40ft × 6" className={inputCls(errors.title)} />
                 </Field>
               </div>

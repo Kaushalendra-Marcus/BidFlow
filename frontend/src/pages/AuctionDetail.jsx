@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, Gavel, Timer, OctagonX, Settings2, Plus, History, ListOrdered, ReceiptText, Flag } from "lucide-react";
 import { api } from "../api/client";
-import { Card, CardHeader, StatusBadge, RankBadge, Countdown, Skeleton, EmptyState, ErrorState, Modal, Field, inputCls, useToast, useNow } from "../components/ui";
+import { Card, CardHeader, StatusBadge, RankBadge, Countdown, Skeleton, EmptyState, ErrorState, Modal, ConfirmDialog, Field, inputCls, useToast, useNow } from "../components/ui";
 import { displayStatus, fmtMoney, fmtMoneyExact, fmtDateTime, fmtCountdown, msRemaining, triggerLabel } from "../utils/format";
 
 function DetailSkeleton() {
@@ -20,6 +20,7 @@ export default function AuctionDetail() {
   const [placing, setPlacing] = useState(false);
   const [form, setForm] = useState({ carrier_name: "", freight_charges: "", origin_charges: "0", destination_charges: "0", transit_days: "14", validity_days: "14", remarks: "" });
   const [formErr, setFormErr] = useState({});
+  const [confirmBid, setConfirmBid] = useState(false);
 
   const load = async (silent) => {
     if (!silent) setLoading(true);
@@ -52,10 +53,16 @@ export default function AuctionDetail() {
   };
 
   const submitBid = async (ev) => {
-    ev.preventDefault();
+    ev?.preventDefault?.();
     const e = validateBid();
     setFormErr(e);
     if (Object.keys(e).length) return;
+    // Critical-action guard: confirm when the bid does not beat the current L1
+    if (!confirmBid && l1 && total >= l1.total_amount) {
+      setConfirmBid(true);
+      return;
+    }
+    setConfirmBid(false);
     setPlacing(true);
     try {
       const res = await api.placeBid(id, {
@@ -212,6 +219,11 @@ export default function AuctionDetail() {
           </Card>
         </div>
       </div>
+
+      {/* Above-L1 confirmation */}
+      <ConfirmDialog open={confirmBid} title="Bid is above the lowest quote"
+        body={`Your total of ${fmtMoneyExact(total)} does not beat the current L1 (${l1 ? l1.carrier_name : "—"} at ${l1 ? fmtMoneyExact(l1.total_amount) : "—"}). Place it anyway? It can still trigger an extension inside the window.`}
+        confirmLabel="Place bid anyway" onConfirm={() => submitBid()} onCancel={() => setConfirmBid(false)} />
 
       {/* Place bid modal */}
       <Modal open={bidOpen} onClose={() => setBidOpen(false)} title="Place a bid" subtitle={`${data.reference_id} · current L1 ${l1 ? fmtMoneyExact(l1.total_amount) : "—"}`}>
