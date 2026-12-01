@@ -18,7 +18,7 @@ Built for the GoComet Full-Stack Intern assignment (FastAPI + React + Postgres).
 5. Create a new RFQ with *Forced Close ≤ Bid Close* → clean validation error (rule §7).
 6. Check `docs/HLD.md` + `docs/SCHEMA_DESIGN.md` + OpenAPI at `http://localhost:8000/docs`.
 
-## Features (mapped to brief §5–§8)
+## Features
 
 - **RFQ create** — name/ref, start/close/forced-close, pickup date, X/Y/trigger (a/b/c), ports
 - **Quote submit** — carrier, freight/origin/destination, transit, validity → total + rank
