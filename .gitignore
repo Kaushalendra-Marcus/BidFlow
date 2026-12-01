@@ -1,28 +1,10 @@
-# Exclude PDFs (assignment briefs, etc.)
-*.pdf
-
-# Python
 __pycache__/
-*.py[cod]
-*$py.class
+*.pyc
 .venv/
 venv/
-.env
+bidflow.db
 *.db
-*.sqlite3
-
-# Node / Frontend
 node_modules/
 dist/
-build/
-.vite/
 .env
-.env.local
-.env.*.local
-
-# OS / Editor
 .DS_Store
-Thumbs.db
-.vscode/
-.idea/
-*.log

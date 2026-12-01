@@ -1,0 +1,25 @@
+services:
+  api:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://bidflow:bidflow@db:5432/bidflow
+    depends_on:
+      - db
+  web:
+    build: ./frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - api
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: bidflow
+      POSTGRES_PASSWORD: bidflow
+      POSTGRES_DB: bidflow
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:
