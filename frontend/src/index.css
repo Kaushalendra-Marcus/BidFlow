@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: "Inter", "Geist", system-ui, -apple-system, sans-serif;
+  background: #F8FAFC;
+  color: #0F172A;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tnum, .tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* thin scrollbars */
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+/* focus visibility for keyboard navigation */
+:focus-visible {
+  outline: 2px solid #2563EB;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* skeleton shimmer */
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #EDF2F7 25%, #F8FAFC 50%, #EDF2F7 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: 8px;
+}
+
+/* countdown urgency pulse (subtle) */
+@keyframes urgency {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+.urgent-dot {
+  animation: urgency 1.2s infinite;
+}
+
+input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.55;
+}
