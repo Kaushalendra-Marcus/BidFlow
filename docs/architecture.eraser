@@ -1,0 +1,28 @@
+// BidFlow — RFQ British Auction (HLD)
+// How to use: app.eraser.io → New File → Diagram as Code → paste this file.
+// Rectangles only, no icons. Keep it simple.
+
+direction right
+
+// ---------- System layers ----------
+Browser [shape: rectangle, label: "Browser\nReact + Tailwind\nlisting, details, bid form"]
+Backend [shape: rectangle, label: "FastAPI\nPOST /api/rfqs\nPOST /api/rfqs/{id}/bids"]
+Engine [shape: rectangle, label: "auction.py\nwindow X, extend Y\ntriggers a / b / c"]
+DB [shape: rectangle, label: "Postgres\nrfqs, bids\nauction_events"]
+
+Browser > Backend: "REST /api\npoll every 5s"
+Backend > Engine: "on every bid"
+Engine > DB: "extend close\nappend events"
+Backend > DB: "CRUD"
+
+// ---------- Bid flow (reads left to right) ----------
+Validate [shape: rectangle, label: "1. Validate\nstart < now < close\nforced > close"]
+Rank [shape: rectangle, label: "2. Rank before/after\nsort by total"]
+Window [shape: rectangle, label: "3. In window?\nnow in [close-X, close)"]
+Trigger [shape: rectangle, label: "4. Trigger match?\na) bid  b) any rank  c) L1"]
+Extend [shape: rectangle, label: "5. Extend +Y\ncap at forced_close"]
+
+Validate > Rank: ""
+Rank > Window: ""
+Window > Trigger: ""
+Trigger > Extend: ""

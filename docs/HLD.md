@@ -5,6 +5,9 @@
 
 ![Architecture](./architecture.svg)
 
+> Diagram source: [`docs/architecture.eraser`](./architecture.eraser) — paste it into
+> eraser.io (New File → Diagram as Code) to view/edit. Rectangles only, no icons.
+
 ## 1. Goals (from brief)
 
 - Transparent, fair supplier competition

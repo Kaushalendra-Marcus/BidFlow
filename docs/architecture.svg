@@ -1,66 +1,77 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="460" viewBox="0 0 900 460" font-family="Inter, system-ui, sans-serif">
-  <defs>
-    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0B1220"/><stop offset="1" stop-color="#1e3a8a"/>
-    </linearGradient>
-    <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#64748b"/></marker>
-  </defs>
-  <rect x="0" y="0" width="900" height="460" rx="16" fill="#f8fafc"/>
-  <text x="32" y="38" font-size="20" font-weight="800" fill="#0B1220">BidFlow — HLD: RFQ British Auction</text>
-  <text x="32" y="60" font-size="12" fill="#64748b">React (Vite + Tailwind) → FastAPI → Postgres/SQLite • polling every 4–5s • extension evaluated synchronously on bid write</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" font-family="Inter, system-ui, sans-serif">
+  <rect x="0" y="0" width="900" height="430" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="30" y="36" font-size="18" font-weight="bold" fill="#0f172a">BidFlow — HLD (rectangles only, mirrors docs/architecture.eraser)</text>
 
-  <!-- client -->
-  <g>
-    <rect x="32" y="90" width="170" height="110" rx="12" fill="#0B1220"/>
-    <text x="48" y="118" font-size="13" font-weight="700" fill="#fbbf24">◈ React Frontend</text>
-    <text x="48" y="138" font-size="11" fill="#cbd5e1">• Listing page</text>
-    <text x="48" y="154" font-size="11" fill="#cbd5e1">• Details + ranking</text>
-    <text x="48" y="170" font-size="11" fill="#cbd5e1">• Create RFQ modal</text>
-    <text x="48" y="186" font-size="11" fill="#cbd5e1">• Countdown + polling</text>
+  <!-- layers -->
+  <g font-size="12" fill="#0f172a">
+    <rect x="30" y="60" width="190" height="90" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+    <text x="44" y="86" font-weight="bold">Browser</text>
+    <text x="44" y="106">React + Tailwind</text>
+    <text x="44" y="124">listing, details, bid form</text>
+
+    <rect x="250" y="60" width="190" height="90" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+    <text x="264" y="86" font-weight="bold">FastAPI</text>
+    <text x="264" y="106">POST /api/rfqs</text>
+    <text x="264" y="124">POST /api/rfqs/{id}/bids</text>
+
+    <rect x="470" y="60" width="190" height="90" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+    <text x="484" y="86" font-weight="bold">auction.py</text>
+    <text x="484" y="106">window X, extend Y</text>
+    <text x="484" y="124">triggers a / b / c</text>
+
+    <rect x="690" y="60" width="180" height="90" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+    <text x="704" y="86" font-weight="bold">Postgres</text>
+    <text x="704" y="106">rfqs, bids</text>
+    <text x="704" y="124">auction_events</text>
   </g>
-  <!-- api -->
-  <g>
-    <rect x="250" y="90" width="200" height="110" rx="12" fill="#fff" stroke="#e2e8f0" stroke-width="2"/>
-    <text x="266" y="118" font-size="13" font-weight="700" fill="#0B1220">⬢ FastAPI Backend</text>
-    <text x="266" y="138" font-size="11" fill="#475569">POST /api/rfqs</text>
-    <text x="266" y="154" font-size="11" fill="#475569">POST /api/rfqs/{id}/bids</text>
-    <text x="266" y="170" font-size="11" fill="#475569">auction.py engine</text>
-    <text x="266" y="186" font-size="11" fill="#475569">validation + capping</text>
+  <g stroke="#0f172a" stroke-width="2">
+    <line x1="220" y1="105" x2="248" y2="105"/><polygon points="248,99 248,111 258,105" fill="#0f172a"/>
+    <line x1="440" y1="105" x2="468" y2="105"/><polygon points="468,99 468,111 478,105" fill="#0f172a"/>
+    <line x1="660" y1="105" x2="688" y2="105"/><polygon points="688,99 688,111 698,105" fill="#0f172a"/>
   </g>
-  <!-- db -->
-  <g>
-    <rect x="498" y="90" width="170" height="110" rx="12" fill="url(#g1)"/>
-    <text x="514" y="118" font-size="13" font-weight="700" fill="#fff">⬣ Database</text>
-    <text x="514" y="138" font-size="11" fill="#bfdbfe">• rfqs</text>
-    <text x="514" y="154" font-size="11" fill="#bfdbfe">• bids</text>
-    <text x="514" y="170" font-size="11" fill="#bfdbfe">• auction_events</text>
-    <text x="514" y="186" font-size="11" fill="#bfdbfe">Postgres / SQLite</text>
-  </g>
-  <!-- user -->
-  <g>
-    <rect x="716" y="90" width="152" height="110" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
-    <text x="730" y="118" font-size="13" font-weight="700" fill="#92400e">Suppliers</text>
-    <text x="730" y="138" font-size="11" fill="#92400e">quote submit</text>
-    <text x="730" y="154" font-size="11" fill="#92400e">undercut L1</text>
-    <text x="730" y="170" font-size="11" fill="#92400e">watch live rank</text>
+  <g font-size="11" fill="#475569">
+    <text x="222" y="92">REST, poll 5s</text>
+    <text x="442" y="92">on every bid</text>
+    <text x="640" y="92">extend + log</text>
   </g>
 
-  <line x1="202" y1="145" x2="248" y2="145" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
-  <line x1="450" y1="145" x2="496" y2="145" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+  <!-- bid flow -->
+  <text x="30" y="190" font-size="14" font-weight="bold" fill="#0f172a">Bid flow</text>
+  <g font-size="12" fill="#0f172a">
+    <rect x="30" y="202" width="158" height="80" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+    <text x="42" y="228" font-weight="bold">1. Validate</text>
+    <text x="42" y="248">start &lt; now &lt; close</text>
+    <text x="42" y="266">forced &gt; close</text>
 
-  <!-- flow -->
-  <g>
-    <rect x="32" y="230" width="836" height="200" rx="12" fill="#fff" stroke="#e2e8f0" stroke-width="2"/>
-    <text x="48" y="258" font-size="13" font-weight="800" fill="#0B1220">Bid placement flow (British Auction rules)</text>
-    <g font-size="11" fill="#334155">
-      <rect x="48" y="272" width="140" height="52" rx="8" fill="#eef2ff" stroke="#6366f1"/><text x="60" y="292" font-weight="700">1. Validate</text><text x="60" y="308">start &lt; now &lt; close</text>
-      <rect x="200" y="272" width="150" height="52" rx="8" fill="#eef2ff" stroke="#6366f1"/><text x="212" y="292" font-weight="700">2. Rank before/after</text><text x="212" y="308">sort by total, tie=time</text>
-      <rect x="362" y="272" width="170" height="52" rx="8" fill="#fef9c3" stroke="#ca8a04"/><text x="374" y="292" font-weight="700">3. In window X?</text><text x="374" y="308">now ∈ [close−X, close)?</text>
-      <rect x="544" y="272" width="150" height="52" rx="8" fill="#fef9c3" stroke="#ca8a04"/><text x="556" y="292" font-weight="700">4. Trigger match?</text><text x="556" y="308">a/b/c rule check</text>
-      <rect x="706" y="272" width="146" height="52" rx="8" fill="#dcfce7" stroke="#16a34a"/><text x="718" y="292" font-weight="700">5. Extend +Y</text><text x="718" y="308">cap at forced_close</text>
-    </g>
-    <text x="48" y="352" font-size="11" fill="#64748b">Example: close 18:00, X=10 → window 17:50–18:00. Bid at 17:55 by rule (a) extends to 18:05. Next bid at 18:02 is inside new window [17:55–18:05] → extends again. Hard stop at forced_close.</text>
-    <text x="48" y="372" font-size="11" fill="#64748b">Statuses: Upcoming (now &lt; start) • Active (start ≤ now &lt; close) • Closed (now ≥ close, close &lt; forced) • Force Closed (now ≥ forced or close == forced).</text>
-    <text x="48" y="392" font-size="11" fill="#64748b">Every bid + extension appended to auction_events for the activity log. Frontend polls GET /api/rfqs/{id} every 4s; countdown ticks every 1s.</text>
+    <rect x="200" y="202" width="158" height="80" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+    <text x="212" y="228" font-weight="bold">2. Rank</text>
+    <text x="212" y="248">before vs after</text>
+    <text x="212" y="266">sort by total</text>
+
+    <rect x="370" y="202" width="158" height="80" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+    <text x="382" y="228" font-weight="bold">3. In window?</text>
+    <text x="382" y="248">now in</text>
+    <text x="382" y="266">[close-X, close)</text>
+
+    <rect x="540" y="202" width="158" height="80" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+    <text x="552" y="228" font-weight="bold">4. Trigger?</text>
+    <text x="552" y="248">a) bid b) rank</text>
+    <text x="552" y="266">c) L1 change</text>
+
+    <rect x="710" y="202" width="160" height="80" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+    <text x="722" y="228" font-weight="bold">5. Extend +Y</text>
+    <text x="722" y="248">cap at</text>
+    <text x="722" y="266">forced_close</text>
   </g>
+  <g stroke="#0f172a" stroke-width="2">
+    <line x1="188" y1="242" x2="198" y2="242"/><polygon points="198,236 198,248 208,242" fill="#0f172a"/>
+    <line x1="358" y1="242" x2="368" y2="242"/><polygon points="368,236 368,248 378,242" fill="#0f172a"/>
+    <line x1="528" y1="242" x2="538" y2="242"/><polygon points="538,236 538,248 548,242" fill="#0f172a"/>
+    <line x1="698" y1="242" x2="708" y2="242"/><polygon points="708,236 708,248 718,242" fill="#0f172a"/>
+  </g>
+
+  <text x="30" y="318" font-size="12" fill="#475569">Statuses: Upcoming (now &lt; start) / Active (start &lt;= now &lt; close) / Closed (now &gt;= close) / Force Closed (now &gt;= forced).</text>
+  <text x="30" y="340" font-size="12" fill="#475569">Every bid and extension is appended to auction_events for the activity log.</text>
+  <text x="30" y="372" font-size="12" fill="#475569">Source: docs/architecture.eraser — paste into eraser.io (Diagram as Code) to edit.</text>
+  <text x="30" y="404" font-size="12" fill="#475569">Example: close 18:00, X=10, window 17:50-18:00. Bid at 17:55 extends to 18:05. Hard stop at forced close.</text>
 </svg>
