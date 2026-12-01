@@ -197,6 +197,8 @@ def place_bid(rfq_id: str, payload: schemas.BidCreate, db: Session = Depends(get
     )
     db.add(bid)
     db.flush()
+    # collection was already loaded above — refresh so the new bid is visible
+    db.refresh(rfq, attribute_names=["bids"])
 
     after_ranked = ranked_bids(list(rfq.bids))
 
