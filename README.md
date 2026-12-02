@@ -6,6 +6,13 @@ The auction behaves like a British auction: a bid in the last X minutes that mat
 
 Built for the GoComet Full Stack Intern assignment with FastAPI, React and Postgres.
 
+**Live deployment**
+
+| Service | Platform | URL |
+|---|---|---|
+| Web app | Vercel | https://bid-flow-eta.vercel.app |
+| API | Render (Docker, Singapore, free) | https://bidflow-api.onrender.com |
+
 > Demo scope: there is no authentication. All auctions are visible to every visitor.
 
 ## Table of Contents
@@ -60,24 +67,6 @@ No message broker, cache or background worker is used.
 The frontend is a static SPA that calls the FastAPI backend over JSON. Auction rules run synchronously in the request path, and SQLAlchemy persists state. More detail: [`docs/HLD.md`](docs/HLD.md).
 
 ![BidFlow high-level architecture](docs/architecture.png)
-
-```mermaid
-flowchart LR
-    U["Buyer / supplier"] --> FE
-    subgraph FRONTEND["Frontend - React + Vite"]
-        FE["Dashboard, Auctions, Detail, Create RFQ"]
-    end
-    FE -->|"REST / JSON"| API
-    subgraph BACKEND["Backend - FastAPI"]
-        API["/api routes in routers/rfqs.py"]
-        ENGINE["auction.py engine"]
-        API --> ENGINE
-    end
-    ENGINE -->|"SQLAlchemy"| DB[("Postgres / SQLite")]
-    DB --- RFQS["rfqs"]
-    DB --- BIDS["bids"]
-    DB --- EVENTS["auction_events"]
-```
 
 Bid request flow:
 
@@ -250,12 +239,7 @@ Forced close: keep undercutting until the close reaches the forced close. Furthe
 
 ## 12. Deployment
 
-| Service | Platform | URL |
-|---|---|---|
-| Web app | Vercel | https://bid-flow-eta.vercel.app |
-| API | Render (Docker, Singapore, free) | https://bidflow-api.onrender.com |
-
-Both URLs were reachable when this README was updated; Render's free plan can idle the API, so the first request may be slow.
+The deployed URLs are listed at the top of this README. Render's free plan can idle the API, so the first request may be slow.
 
 - Frontend: root `frontend/`, build `npm run build`, output `dist`. Production API base is `VITE_API_URL` or the Render URL.
 - Backend: [`render.yaml`](render.yaml), root `backend/`, health check `/api/health`, auto-deploy on `main`.
