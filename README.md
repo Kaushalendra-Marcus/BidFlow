@@ -120,6 +120,8 @@ Note: `ANY_RANK_CHANGE` compares the full ordered bid sequence, and the new bid 
 
 Three tables in [`backend/app/models.py`](backend/app/models.py), shared by SQLite and PostgreSQL. `rfqs` has many `bids` and many `auction_events`; both children use `rfq_id` with `ON DELETE CASCADE`.
 
+![BidFlow database schema](docs/schema.png)
+
 | Table | Important columns | Notes |
 |---|---|---|
 | `rfqs` | `id`, `reference_id`, `title`, ports, `container_type`, `bid_start`, `bid_close`, `bid_close_original`, `forced_close`, `pickup_date`, `trigger_window_mins`, `extension_mins`, `trigger_type`, `created_at` | UUID string PK; `reference_id` unique and indexed; only `bid_close` moves. |
@@ -142,7 +144,7 @@ BidFlow/
 |                             # pages/ (Dashboard, Auctions, AuctionDetail,
 |                             # CreateRFQ, Suppliers, ActivityLog, Analytics,
 |                             # Settings)
-|-- docs/                     # HLD.md, SCHEMA_DESIGN.md, architecture.png
+|-- docs/                     # HLD.md, SCHEMA_DESIGN.md, architecture.png, schema.png
 |-- docker-compose.yml
 |-- render.yaml
 `-- README.md

@@ -5,6 +5,8 @@ Totals are stored (not just computed) so ranking queries stay cheap.
 
 ## ER diagram
 
+![Database schema](./schema.png)
+
 ```
  ┌──────────────────────┐        ┌──────────────────────┐
  │        rfqs          │        │         bids         │
