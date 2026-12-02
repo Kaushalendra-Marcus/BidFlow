@@ -108,9 +108,11 @@ export function Sidebar({ mobileOpen, onClose }) {
     <>
       {mobileOpen && <div className="fixed inset-0 bg-ink/30 z-30 lg:hidden" onClick={onClose} />}
       <aside className={`fixed top-0 left-0 h-full w-[240px] bg-surface border-r border-border z-40 flex flex-col transition-transform lg:translate-x-0 ${mobileOpen ? "translate-x-0" : "-translate-x-full"}`}>
-        <Link to="/" className="flex items-center gap-2.5 px-5 h-16 border-b border-border" onClick={onClose}>
-          <span className="w-8 h-8 rounded-[10px] bg-primary flex items-center justify-center text-white font-extrabold text-lg">B</span>
-          <span className="font-bold text-[17px] tracking-tight">BidFlow</span>
+        <Link to="/" className="flex items-center gap-2.5 px-5 h-16 border-b border-border" onClick={onClose} aria-label="BidFlow home">
+          <img src="/bidflow-mark.svg" alt="" width={28} height={22} className="shrink-0" />
+          <span className="font-extrabold text-[17px] tracking-tight">
+            <span className="text-ink">Bid</span><span className="text-[#B45309]">Flow</span>
+          </span>
         </Link>
         <div className="px-3 pt-4">
           <Link to="/auctions/new" onClick={onClose} className="flex items-center justify-center gap-2 w-full bg-primary hover:bg-primary-hover text-white font-semibold text-[13px] rounded-[10px] px-3 py-2.5 transition-colors">
@@ -269,6 +271,7 @@ export function ErrorState({ message, onRetry }) {
       <span className="w-12 h-12 rounded-[12px] bg-danger-bg flex items-center justify-center text-danger"><AlertTriangle size={22} /></span>
       <p className="mt-4 font-semibold">Something went wrong</p>
       <p className="mt-1 text-[13px] text-secondary">{message || "Could not load data. Check that the API is running."}</p>
+      <p className="mt-1 text-xs text-muted">First visit in a while? The free-tier API sleeps after 15 minutes and takes up to a minute to wake.</p>
       {onRetry && <button onClick={onRetry} className="mt-4 px-4 py-2 rounded-[10px] bg-primary text-white text-[13px] font-semibold hover:bg-primary-hover">Retry</button>}
     </Card>
   );

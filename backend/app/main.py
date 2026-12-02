@@ -26,8 +26,8 @@ allowed_origins = [
 app.add_middleware(
     CORSMiddleware,
     allow_origins=allowed_origins,
-    # Vercel preview deployments: https://<project>-<hash>-<team>.vercel.app
-    allow_origin_regex=r"https://.*\.vercel\.app",
+    # Vercel previews + any localhost dev/preview port.
+    allow_origin_regex=r"https://.*\.vercel\.app|http://localhost:\d+|http://127\.0\.0\.1:\d+",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

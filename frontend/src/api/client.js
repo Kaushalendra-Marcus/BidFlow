@@ -4,11 +4,21 @@ const BASE =
   import.meta.env.VITE_API_URL ||
   (import.meta.env.PROD ? "https://bidflow-api.onrender.com" : "");
 
-async function request(path, options = {}) {
-  const res = await fetch(`${BASE}${path}`, {
-    headers: { "Content-Type": "application/json" },
-    ...options,
-  });
+async function request(path, options = {}, attempt = 0) {
+  let res;
+  try {
+    res = await fetch(`${BASE}${path}`, {
+      headers: { "Content-Type": "application/json" },
+      ...options,
+    });
+  } catch {
+    // Network-level failure: Render's free tier may be waking up. Retry briefly.
+    if (attempt < 2) {
+      await new Promise((r) => setTimeout(r, 1200 * (attempt + 1)));
+      return request(path, options, attempt + 1);
+    }
+    throw new Error("Can't reach the API — it may be waking up (free tier). Try again in a few seconds.");
+  }
   const text = await res.text();
   let data = null;
   try {
