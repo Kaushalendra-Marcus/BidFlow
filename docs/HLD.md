@@ -1,6 +1,6 @@
 # BidFlow - HLD (High-Level Design)
 
-## 1. Goals (from brief)
+## 1. Goals
 
 - Transparent, fair supplier competition
 - No last-second sniping (auto-extend)
