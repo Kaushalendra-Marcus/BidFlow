@@ -11,24 +11,24 @@ export function toDate(v) {
 }
 
 export function displayStatus(rfq) {
-  if (!rfq) return "—";
+  if (!rfq) return "-";
   if (rfq.status === "Upcoming") return "Scheduled";
   if (rfq.status === "Active" && (rfq.extension_count || 0) > 0) return "Extended";
   return rfq.status;
 }
 
 export function fmtMoney(v) {
-  if (v === null || v === undefined || Number.isNaN(Number(v))) return "—";
+  if (v === null || v === undefined || Number.isNaN(Number(v))) return "-";
   return "$" + Number(v).toLocaleString("en-US", { maximumFractionDigits: 2, minimumFractionDigits: 0 });
 }
 
 export function fmtMoneyExact(v) {
-  if (v === null || v === undefined) return "—";
+  if (v === null || v === undefined) return "-";
   return "$" + Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
 export function fmtDateTime(iso) {
-  if (!iso) return "—";
+  if (!iso) return "-";
   const d = toDate(iso);
   return d.toLocaleString("en-GB", {
     day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit",
@@ -37,7 +37,7 @@ export function fmtDateTime(iso) {
 }
 
 export function fmtDate(iso) {
-  if (!iso) return "—";
+  if (!iso) return "-";
   return toDate(iso).toLocaleDateString("en-GB", {
     day: "2-digit", month: "short", year: "numeric",
   });

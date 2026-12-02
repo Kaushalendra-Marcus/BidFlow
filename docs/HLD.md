@@ -1,4 +1,4 @@
-# BidFlow — HLD (High-Level Design)
+# BidFlow - HLD (High-Level Design)
 
 > Simplified RFQ system with **British Auction**-style bidding: open undercutting,
 > auto-extension in the trigger window, and a hard forced close.
@@ -6,7 +6,7 @@
 ![Architecture](./architecture.svg)
 
 > Live Eraser diagram: [open in Eraser](https://app.eraser.io/workspace/04n4ePWHouhNccJOlCjF?diagram=_PKn6zyYlP-9whN1dXhk&layout=canvas)
-> Diagram source: [`docs/architecture.eraser`](./architecture.eraser) — rectangles only, no icons, no fill, no shadow.
+> Diagram source: [`docs/architecture.eraser`](./architecture.eraser) - rectangles only, no icons, no fill, no shadow.
 
 ## 1. Goals (from brief)
 
@@ -31,7 +31,7 @@
 | DB | Postgres (prod) / SQLite file (demo) via `DATABASE_URL` | Zero-setup review, same schema works on Postgres |
 | Time | All timestamps tz-aware UTC | Avoids window bugs around X/Y |
 
-No auth / roles — out of scope for the assignment. Single reviewer flow: create RFQ → share link → suppliers bid.
+No auth / roles - out of scope for the assignment. Single reviewer flow: create RFQ → share link → suppliers bid.
 
 ## 3. Core flows
 
@@ -40,13 +40,13 @@ No auth / roles — out of scope for the assignment. Single reviewer flow: creat
 2. `POST /api/rfqs` stores `bid_close_original = bid_close`, `bid_close = bid_close` (mutable), plus X/Y/trigger.
 3. Emits `RFQ_CREATED` event.
 
-### 3.2 Place bid (+ possible extension) — the heart of the task
+### 3.2 Place bid (+ possible extension) - the heart of the task
 1. `POST /api/rfqs/{id}/bids` with carrier + freight/origin/destination + transit + validity.
 2. Server computes `total = freight + origin + destination`.
 3. Status check via `compute_status()`: reject if Upcoming/Closed/Force Closed.
 4. Snapshot ranking **before** vs **after** (sorted by total asc, `created_at` breaks ties).
 5. `evaluate_trigger()`:
-   - in-window? `now ∈ [close − X, close)` — else no extension, bid still saved.
+   - in-window? `now ∈ [close − X, close)` - else no extension, bid still saved.
    - `(a) BID_RECEIVED` → extend on any in-window bid.
    - `(b) ANY_RANK_CHANGE` → extend only if ordering changed.
    - `(c) L1_CHANGE` → extend only if lowest bidder changed.
@@ -61,9 +61,9 @@ No auth / roles — out of scope for the assignment. Single reviewer flow: creat
 
 ## 4. Non-functionals / trade-offs
 
-- **Synchronous extension** (no Celery) — correct for assignment scale; race-safe enough with single DB write per bid. For scale: move to `SELECT … FOR UPDATE` on RFQ row + Redis lock, or Celery beat to flip Closed/Force Closed.
-- **Polling over websockets** — simpler, survives refresh, good enough for 4s freshness. Upgrade path: SSE/WebSocket push on `EXTENDED`.
-- **Cap, don't overshoot** — `min(proposed, forced)` guarantees §7 rule "never exceed forced close".
+- **Synchronous extension** (no Celery) - correct for assignment scale; race-safe enough with single DB write per bid. For scale: move to `SELECT … FOR UPDATE` on RFQ row + Redis lock, or Celery beat to flip Closed/Force Closed.
+- **Polling over websockets** - simpler, survives refresh, good enough for 4s freshness. Upgrade path: SSE/WebSocket push on `EXTENDED`.
+- **Cap, don't overshoot** - `min(proposed, forced)` guarantees §7 rule "never exceed forced close".
 
 ## 5. What I'd do with more time
 Celery + Redis for close reminders, Postgres `FOR UPDATE` locking, supplier auth (JWT), file attachments for quotes, analytics chart (price vs time), Docker + CI deploy.

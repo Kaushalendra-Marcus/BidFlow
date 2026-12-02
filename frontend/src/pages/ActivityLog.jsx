@@ -44,7 +44,7 @@ export default function ActivityLog() {
     <div className="space-y-5">
       <div>
         <h1 className="text-[24px] font-bold tracking-tight">Activity Log</h1>
-        <p className="text-[13px] text-secondary mt-1">Append-only audit trail — bids, extensions, closes across every auction.</p>
+        <p className="text-[13px] text-secondary mt-1">Append-only audit trail - bids, extensions, closes across every auction.</p>
       </div>
       <Card className="p-4">
         <div className="flex flex-col sm:flex-row gap-3">

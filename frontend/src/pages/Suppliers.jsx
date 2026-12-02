@@ -87,7 +87,7 @@ export default function Suppliers() {
         </Card>
       )}
       {!loading && !error && (
-        <p className="text-xs text-muted">Rank changes are tracked per auction — open an <Link to="/auctions" className="text-primary font-medium hover:underline">auction</Link> to see live L1 / L2 / L3 movement.</p>
+        <p className="text-xs text-muted">Rank changes are tracked per auction - open an <Link to="/auctions" className="text-primary font-medium hover:underline">auction</Link> to see live L1 / L2 / L3 movement.</p>
       )}
     </div>
   );

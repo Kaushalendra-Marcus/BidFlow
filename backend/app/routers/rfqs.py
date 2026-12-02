@@ -149,7 +149,7 @@ def create_rfq(payload: schemas.RFQCreate, db: Session = Depends(get_db)):
     db.add(models.AuctionEvent(
         rfq_id=rfq.id,
         event_type="RFQ_CREATED",
-        message=f"RFQ {rfq.reference_id} created — British Auction enabled (X={rfq.trigger_window_mins}m, Y={rfq.extension_mins}m, trigger={rfq.trigger_type}).",
+        message=f"RFQ {rfq.reference_id} created - British Auction enabled (X={rfq.trigger_window_mins}m, Y={rfq.extension_mins}m, trigger={rfq.trigger_type}).",
         reason="",
         old_close=None,
         new_close=close,
@@ -202,7 +202,7 @@ def place_bid(rfq_id: str, payload: schemas.BidCreate, db: Session = Depends(get
     )
     db.add(bid)
     db.flush()
-    # collection was already loaded above — refresh so the new bid is visible
+    # collection was already loaded above - refresh so the new bid is visible
     db.refresh(rfq, attribute_names=["bids"])
 
     after_ranked = ranked_bids(list(rfq.bids))
@@ -212,7 +212,7 @@ def place_bid(rfq_id: str, payload: schemas.BidCreate, db: Session = Depends(get
     db.add(models.AuctionEvent(
         rfq_id=rfq.id,
         event_type="BID_PLACED",
-        message=f"{bid.carrier_name} bid ${total:,.2f} (Freight ${bid.freight_charges:,.0f} + Origin ${bid.origin_charges:,.0f} + Dest ${bid.destination_charges:,.0f}) — ranked L{rank_of_new}.",
+        message=f"{bid.carrier_name} bid ${total:,.2f} (Freight ${bid.freight_charges:,.0f} + Origin ${bid.origin_charges:,.0f} + Dest ${bid.destination_charges:,.0f}) - ranked L{rank_of_new}.",
         reason="",
     ))
 
@@ -236,7 +236,7 @@ def place_bid(rfq_id: str, payload: schemas.BidCreate, db: Session = Depends(get
         if capped > old_close:
             rfq.bid_close = capped
             extended = True
-            note = "" if proposed <= forced else f" Capped at Forced Close ({forced.strftime('%d %b %H:%M')}) — never exceeds forced close."
+            note = "" if proposed <= forced else f" Capped at Forced Close ({forced.strftime('%d %b %H:%M')}) - never exceeds forced close."
             db.add(models.AuctionEvent(
                 rfq_id=rfq.id,
                 event_type="EXTENDED",
@@ -246,11 +246,11 @@ def place_bid(rfq_id: str, payload: schemas.BidCreate, db: Session = Depends(get
                 new_close=capped,
             ))
         else:
-            # already at forced close — record that extension was blocked
+            # already at forced close - record that extension was blocked
             db.add(models.AuctionEvent(
                 rfq_id=rfq.id,
                 event_type="EXTENDED",
-                message="Extension triggered but already at Forced Close — no further extension.",
+                message="Extension triggered but already at Forced Close - no further extension.",
                 reason=reason,
                 old_close=old_close,
                 new_close=old_close,
@@ -263,9 +263,9 @@ def place_bid(rfq_id: str, payload: schemas.BidCreate, db: Session = Depends(get
     new_status = compute_status(rfq, datetime.now(timezone.utc))
     msg = "Bid placed"
     if extended:
-        msg += f" — auction extended to {ensure_aware(rfq.bid_close).strftime('%d %b %H:%M')}"
+        msg += f" - auction extended to {ensure_aware(rfq.bid_close).strftime('%d %b %H:%M')}"
     else:
-        msg += f" — {reason}"
+        msg += f" - {reason}"
 
     new_rank = next((i for i, b in enumerate(ranked_bids(list(rfq.bids)), 1) if b.id == bid.id), 1)
     return {

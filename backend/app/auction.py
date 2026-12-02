@@ -81,15 +81,15 @@ def evaluate_trigger(
         if ranking_signature(before_ranked) != ranking_signature(after_ranked):
             return True, (
                 f"Supplier ranking changed in last {window_mins} mins "
-                f"(rule b — Any Rank Change). Order went from "
+                f"(rule b - Any Rank Change). Order went from "
                 f"{len(before_ranked)} bids to {len(after_ranked)} with new ordering."
             )
         return False, f"Bid in window but ranking order unchanged. No extension (rule b)."
 
     if trigger_type == "L1_CHANGE":
         if l1_id(before_ranked) != l1_id(after_ranked):
-            before_l1 = before_ranked[0].carrier_name if before_ranked else "—"
-            after_l1 = after_ranked[0].carrier_name if after_ranked else "—"
+            before_l1 = before_ranked[0].carrier_name if before_ranked else "-"
+            after_l1 = after_ranked[0].carrier_name if after_ranked else "-"
             return True, (
                 f"L1 changed from '{before_l1}' to '{after_l1}' in last {window_mins} mins. "
                 f"Extended by rule (c) Lowest Bidder Change."

@@ -25,7 +25,7 @@ class RFQ(Base):
     title = Column(String, nullable=False)
 
     bid_start = Column(DateTime(timezone=True), nullable=False)
-    # this is the *current* close — it moves when auction extends
+    # this is the *current* close - it moves when auction extends
     bid_close = Column(DateTime(timezone=True), nullable=False)
     # snapshot of the original close at creation (for UI / metrics)
     bid_close_original = Column(DateTime(timezone=True), nullable=False)
@@ -70,7 +70,7 @@ class Bid(Base):
 
 
 class AuctionEvent(Base):
-    """Append-only activity log — bids, extensions, closes."""
+    """Append-only activity log - bids, extensions, closes."""
 
     __tablename__ = "auction_events"
 

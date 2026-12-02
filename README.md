@@ -1,4 +1,4 @@
-# BidFlow — RFQ British Auction
+# BidFlow - RFQ British Auction
 
 Transparent supplier bidding with **auto-extending British Auctions**: bids in the last **X minutes** extend the close by **Y minutes**, never past the **forced close**.
 
@@ -20,12 +20,12 @@ Built for the GoComet Full-Stack Intern assignment (FastAPI + React + Postgres).
 
 ## Features
 
-- **RFQ create** — name/ref, start/close/forced-close, pickup date, X/Y/trigger (a/b/c), ports
-- **Quote submit** — carrier, freight/origin/destination, transit, validity → total + rank
-- **Engine** — `backend/app/auction.py`: window check, rank-diff, L1-diff, `min(close+Y, forced)`
-- **Listing** — ref, lowest bid, current close, forced close, status (Active/Closed/Force Closed + Upcoming), X/Y chips
-- **Details** — bids sorted with L1/L2/L3, charge breakdown, config card, full activity log with reasons
-- **Metrics** — total bids, avg bids/RFQ, active count (brief §4)
+- **RFQ create** - name/ref, start/close/forced-close, pickup date, X/Y/trigger (a/b/c), ports
+- **Quote submit** - carrier, freight/origin/destination, transit, validity → total + rank
+- **Engine** - `backend/app/auction.py`: window check, rank-diff, L1-diff, `min(close+Y, forced)`
+- **Listing** - ref, lowest bid, current close, forced close, status (Active/Closed/Force Closed + Upcoming), X/Y chips
+- **Details** - bids sorted with L1/L2/L3, charge breakdown, config card, full activity log with reasons
+- **Metrics** - total bids, avg bids/RFQ, active count (brief §4)
 
 ## Live deployment
 
@@ -34,13 +34,13 @@ Built for the GoComet Full-Stack Intern assignment (FastAPI + React + Postgres).
 | Web app | https://bid-flow-eta.vercel.app |
 | API | https://bidflow-api.onrender.com (`/docs`, `/api/health`) |
 
-- **Frontend** — Vercel, project root `frontend/`, auto-deploys `main`.
-- **Backend** — Render Docker web service from `render.yaml` (rootDir `backend/`), auto-deploys `main`.
+- **Frontend** - Vercel, project root `frontend/`, auto-deploys `main`.
+- **Backend** - Render Docker web service from `render.yaml` (rootDir `backend/`), auto-deploys `main`.
 - Production builds call the Render API (`VITE_API_URL` overrides); CORS is restricted via `ALLOWED_ORIGINS`.
 
 ### Adding Neon Postgres (persistent data)
 
-Render's free filesystem is **ephemeral** — the SQLite demo DB reseeds on every deploy/restart.
+Render's free filesystem is **ephemeral** - the SQLite demo DB reseeds on every deploy/restart.
 To persist bids and RFQs, set the `DATABASE_URL` env var on the Render service to a Neon
 Postgres connection string, then trigger a redeploy. No code changes are needed
 (`backend/app/database.py` switches to Postgres automatically).
@@ -101,7 +101,7 @@ BidFlow/
 
 - `forced_close > bid_close > bid_start` enforced on create.
 - Extension only if `now ∈ [close−X, close)` **and** trigger matches.
-- `new_close = min(close+Y, forced_close)` — never exceeds forced.
+- `new_close = min(close+Y, forced_close)` - never exceeds forced.
 - Rank = `ORDER BY total ASC, created_at ASC`.
 
 ---

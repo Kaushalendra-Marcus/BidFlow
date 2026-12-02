@@ -1,4 +1,4 @@
-# BidFlow — Schema Design
+# BidFlow - Schema Design
 
 Works on **PostgreSQL** (prod) and **SQLite** (demo). All datetimes `timestamptz`.
 Totals are stored (not just computed) so ranking queries stay cheap.
@@ -79,7 +79,7 @@ Append-only. Powers the Details → Activity timeline and §8 “reason for each
 | col | notes |
 |---|---|
 | event_type | RFQ_CREATED / BID_PLACED / EXTENDED |
-| message | human line, e.g. “MSC bid $3,070.00 — ranked L1.” |
+| message | human line, e.g. “MSC bid $3,070.00 - ranked L1.” |
 | reason | extension rationale (trigger window + rule a/b/c) |
 | old_close / new_close | null for bids, set for extensions |
 | created_at | ordering |
@@ -95,7 +95,7 @@ elif now >= bid_close:           → Closed
 else:                            → Active
 ```
 
-Why derived? A background tick isn't needed for correctness — reads always reflect wall-clock.
+Why derived? A background tick isn't needed for correctness - reads always reflect wall-clock.
 
 ## Sample Postgres DDL (trimmed)
 

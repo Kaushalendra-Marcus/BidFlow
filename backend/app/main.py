@@ -4,11 +4,11 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .database import engine, Base, SessionLocal
-from . import models  # noqa: F401 — register tables
+from . import models  # noqa: F401 - register tables
 from .routers import rfqs
 from .models import short_id
 
-app = FastAPI(title="BidFlow — RFQ British Auction API", version="1.0.0")
+app = FastAPI(title="BidFlow - RFQ British Auction API", version="1.0.0")
 
 # Explicit allow-list is required because credentials are enabled (wildcard "*"
 # is rejected by browsers when allow_credentials=True).
@@ -54,7 +54,7 @@ def seed_demo(db):
     demos = [
         {
             "reference_id": short_id(),
-            "title": "Nhava Sheva → Rotterdam — 40ft × 6",
+            "title": "Nhava Sheva → Rotterdam - 40ft × 6",
             "bid_start": now - timedelta(hours=2),
             "bid_close": now + timedelta(minutes=42),
             "forced_close": now + timedelta(hours=4),
@@ -68,7 +68,7 @@ def seed_demo(db):
         },
         {
             "reference_id": short_id(),
-            "title": "Mundra → Jebel Ali — 20ft × 12",
+            "title": "Mundra → Jebel Ali - 20ft × 12",
             "bid_start": now - timedelta(hours=5),
             "bid_close": now - timedelta(minutes=20),
             "forced_close": now + timedelta(hours=2),
@@ -82,7 +82,7 @@ def seed_demo(db):
         },
         {
             "reference_id": short_id(),
-            "title": "Chennai → Singapore — LCL 18 CBM",
+            "title": "Chennai → Singapore - LCL 18 CBM",
             "bid_start": now - timedelta(minutes=30),
             "bid_close": now + timedelta(hours=3),
             "forced_close": now + timedelta(hours=8),
@@ -111,7 +111,7 @@ def seed_demo(db):
         db.add(models.AuctionEvent(
             rfq_id=r.id,
             event_type="RFQ_CREATED",
-            message=f"RFQ {r.reference_id} created — British Auction enabled (X={r.trigger_window_mins}m, Y={r.extension_mins}m, trigger={r.trigger_type}).",
+            message=f"RFQ {r.reference_id} created - British Auction enabled (X={r.trigger_window_mins}m, Y={r.extension_mins}m, trigger={r.trigger_type}).",
             new_close=r.bid_close,
         ))
         # sprinkle a few bids on first + third rfq

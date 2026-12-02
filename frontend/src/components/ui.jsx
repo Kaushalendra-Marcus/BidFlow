@@ -185,7 +185,7 @@ export function Header({ onMenu }) {
             <div className="fixed inset-0 z-30" onClick={() => setShowNotif(false)} />
             <div className="absolute right-0 mt-2 w-[320px] bg-surface border border-border rounded-[12px] shadow-pop z-40 p-2">
               <p className="px-3 py-2 text-xs font-semibold text-muted uppercase tracking-wide">Notifications</p>
-              {[["Auction extended — bid received in trigger window", "2 min ago"], ["New lowest bid on Mundra → Jebel Ali", "18 min ago"], ["Forced close approaching in 2 hours", "1 hr ago"]].map(([t, ts], i) => (
+              {[["Auction extended - bid received in trigger window", "2 min ago"], ["New lowest bid on Mundra → Jebel Ali", "18 min ago"], ["Forced close approaching in 2 hours", "1 hr ago"]].map(([t, ts], i) => (
                 <div key={i} className="px-3 py-2.5 rounded-[10px] hover:bg-canvas flex gap-2.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 shrink-0" />
                   <div><p className="text-[13px] font-medium leading-snug">{t}</p><p className="text-xs text-muted mt-0.5 tnum">{ts}</p></div>
@@ -334,7 +334,7 @@ export const inputCls = (bad) =>
   `w-full bg-white border rounded-[10px] px-3 py-2.5 text-[13.5px] outline-none transition-colors placeholder:text-muted ${bad ? "border-danger focus:border-danger" : "border-border focus:border-primary"}`;
 
 export function SavingsBadge({ pct }) {
-  if (pct === null || pct === undefined) return <span className="text-muted">—</span>;
+  if (pct === null || pct === undefined) return <span className="text-muted">-</span>;
   return (
     <span className="inline-flex items-center gap-1 text-success font-semibold text-[13px] tnum">
       <TrendingDown size={14} /> {pct.toFixed(1)}%

@@ -1,4 +1,4 @@
-"""Pydantic schemas — request / response shapes."""
+"""Pydantic schemas - request / response shapes."""
 
 from datetime import datetime
 from typing import List, Optional
@@ -8,14 +8,14 @@ from pydantic import BaseModel, Field, field_validator
 # ---------- RFQ ----------
 
 class RFQCreate(BaseModel):
-    title: str = Field(..., min_length=3, examples=["Mumbai -> Rotterdam — 40ft x 4"])
+    title: str = Field(..., min_length=3, examples=["Mumbai -> Rotterdam - 40ft x 4"])
     bid_start: datetime
     bid_close: datetime
     forced_close: datetime
     pickup_date: Optional[datetime] = None
 
-    trigger_window_mins: int = Field(10, ge=1, le=120, description="X — trigger window in minutes")
-    extension_mins: int = Field(5, ge=1, le=60, description="Y — extension duration in minutes")
+    trigger_window_mins: int = Field(10, ge=1, le=120, description="X - trigger window in minutes")
+    extension_mins: int = Field(5, ge=1, le=60, description="Y - extension duration in minutes")
     trigger_type: str = Field("BID_RECEIVED", description="BID_RECEIVED | ANY_RANK_CHANGE | L1_CHANGE")
 
     origin_port: str = "Nhava Sheva"

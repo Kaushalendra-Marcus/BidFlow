@@ -65,7 +65,7 @@ export default function CreateRFQ() {
         trigger_type: form.trigger_type,
         origin_port: form.origin_port, destination_port: form.destination_port, container_type: form.container_type,
       });
-      toast.success(`RFQ ${created.reference_id} created — auction scheduled.`);
+      toast.success(`RFQ ${created.reference_id} created - auction scheduled.`);
       navigate(`/auctions/${created.id}`);
     } catch (err) { toast.error(err.message); }
     finally { setSaving(false); }
@@ -89,7 +89,7 @@ export default function CreateRFQ() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
               <div className="sm:col-span-2" data-invalid={errors.title ? true : undefined}>
                 <Field label="RFQ name" required error={errors.title} hint="A reference ID (e.g. RFQ-XXXXXX) is generated automatically on creation.">
-                  <input value={form.title} onChange={(e) => set("title", e.target.value)} placeholder="e.g. Nhava Sheva → Rotterdam — 40ft × 6" className={inputCls(errors.title)} />
+                  <input value={form.title} onChange={(e) => set("title", e.target.value)} placeholder="e.g. Nhava Sheva → Rotterdam - 40ft × 6" className={inputCls(errors.title)} />
                 </Field>
               </div>
               <Field label="Origin port"><input value={form.origin_port} onChange={(e) => set("origin_port", e.target.value)} className={inputCls()} /></Field>
@@ -150,7 +150,7 @@ export default function CreateRFQ() {
             </fieldset>
             <div className="mt-4 flex gap-2.5 rounded-[10px] bg-info-bg border border-sky-200 px-4 py-3 text-[13px] text-sky-900">
               <Info size={15} className="mt-0.5 shrink-0" />
-              <p>Example: with X={form.trigger_window_mins || "–"}m and Y={form.extension_mins || "–"}m, a bid in the final stretch ({triggerLabel(form.trigger_type).toLowerCase()}) moves the close forward — capped at forced close.</p>
+              <p>Example: with X={form.trigger_window_mins || "–"}m and Y={form.extension_mins || "–"}m, a bid in the final stretch ({triggerLabel(form.trigger_type).toLowerCase()}) moves the close forward - capped at forced close.</p>
             </div>
           </div>
 

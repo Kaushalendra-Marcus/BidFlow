@@ -116,7 +116,7 @@ export default function AuctionDetail() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Card className="p-5 border-l-4 !border-l-success">
           <p className="text-[13px] font-medium text-secondary flex items-center gap-1.5"><Gavel size={14} /> Lowest bid {l1 ? `· ${l1.carrier_name}` : ""}</p>
-          <p className="mt-1.5 text-[28px] font-extrabold tracking-tight tnum text-success">{l1 ? fmtMoney(l1.total_amount) : "—"}</p>
+          <p className="mt-1.5 text-[28px] font-extrabold tracking-tight tnum text-success">{l1 ? fmtMoney(l1.total_amount) : "-"}</p>
           {l1 && <p className="mt-1 text-xs text-muted tnum">Freight {fmtMoneyExact(l1.freight_charges)} + Origin {fmtMoneyExact(l1.origin_charges)} + Dest {fmtMoneyExact(l1.destination_charges)}</p>}
         </Card>
         <Card className="p-5">
@@ -128,7 +128,7 @@ export default function AuctionDetail() {
         <Card className="p-5">
           <p className="text-[13px] font-medium text-secondary flex items-center gap-1.5"><OctagonX size={14} /> Forced close</p>
           <p className="mt-1.5 text-[20px] font-bold tracking-tight tnum">{fmtDateTime(data.forced_close)}</p>
-          <p className="mt-1 text-xs text-muted">Hard stop — no extensions beyond this time.</p>
+          <p className="mt-1 text-xs text-muted">Hard stop - no extensions beyond this time.</p>
         </Card>
       </div>
 
@@ -136,7 +136,7 @@ export default function AuctionDetail() {
       <Card className="overflow-hidden">
         <CardHeader title="Auction configuration" subtitle="British auction rules for this RFQ" />
         <dl className="grid grid-cols-2 md:grid-cols-4 gap-px bg-border border-t border-border">
-          {[["Bid start", fmtDateTime(data.bid_start)], ["Original close", fmtDateTime(data.bid_close_original)], ["Pickup / service", data.pickup_date ? fmtDateTime(data.pickup_date) : "—"], ["Extensions", String(extensions.length)]] .map(([k, v]) => (
+          {[["Bid start", fmtDateTime(data.bid_start)], ["Original close", fmtDateTime(data.bid_close_original)], ["Pickup / service", data.pickup_date ? fmtDateTime(data.pickup_date) : "-"], ["Extensions", String(extensions.length)]] .map(([k, v]) => (
             <div key={k} className="bg-white px-5 py-3.5"><dt className="text-xs text-muted font-medium">{k}</dt><dd className="mt-0.5 text-[13px] font-semibold tnum">{v}</dd></div>
           ))}
           {[["Trigger window (X)", `${data.trigger_window_mins} mins`], ["Extension (Y)", `${data.extension_mins} mins`], ["Trigger rule", triggerLabel(data.trigger_type)], ["Total bids", String(bids.length)]].map(([k, v]) => (
@@ -193,7 +193,7 @@ export default function AuctionDetail() {
         {/* Activity timeline + extensions */}
         <div className="space-y-4">
           <Card className="overflow-hidden">
-            <CardHeader title={`Extension history (${extensions.length})`} subtitle="Each trigger with reason — capped at forced close" />
+            <CardHeader title={`Extension history (${extensions.length})`} subtitle="Each trigger with reason - capped at forced close" />
             {extensions.length === 0 ? <p className="px-5 pb-5 text-[13px] text-muted">No extensions yet. Bids inside the trigger window will extend the close automatically.</p> : (
               <ul className="divide-y divide-border max-h-[240px] overflow-y-auto">
                 {[...extensions].reverse().map((e) => (
@@ -222,11 +222,11 @@ export default function AuctionDetail() {
 
       {/* Above-L1 confirmation */}
       <ConfirmDialog open={confirmBid} title="Bid is above the lowest quote"
-        body={`Your total of ${fmtMoneyExact(total)} does not beat the current L1 (${l1 ? l1.carrier_name : "—"} at ${l1 ? fmtMoneyExact(l1.total_amount) : "—"}). Place it anyway? It can still trigger an extension inside the window.`}
+        body={`Your total of ${fmtMoneyExact(total)} does not beat the current L1 (${l1 ? l1.carrier_name : "-"} at ${l1 ? fmtMoneyExact(l1.total_amount) : "-"}). Place it anyway? It can still trigger an extension inside the window.`}
         confirmLabel="Place bid anyway" onConfirm={() => submitBid()} onCancel={() => setConfirmBid(false)} />
 
       {/* Place bid modal */}
-      <Modal open={bidOpen} onClose={() => setBidOpen(false)} title="Place a bid" subtitle={`${data.reference_id} · current L1 ${l1 ? fmtMoneyExact(l1.total_amount) : "—"}`}>
+      <Modal open={bidOpen} onClose={() => setBidOpen(false)} title="Place a bid" subtitle={`${data.reference_id} · current L1 ${l1 ? fmtMoneyExact(l1.total_amount) : "-"}`}>
         <form onSubmit={submitBid} className="space-y-4" noValidate>
           <Field label="Supplier / carrier" required error={formErr.carrier_name}>
             <input autoFocus value={form.carrier_name} onChange={(e) => setForm({ ...form, carrier_name: e.target.value })} placeholder="e.g. Maersk" className={inputCls(formErr.carrier_name)} />
