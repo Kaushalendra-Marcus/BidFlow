@@ -38,12 +38,15 @@ Built for the GoComet Full-Stack Intern assignment (FastAPI + React + Postgres).
 - **Backend** - Render Docker web service from `render.yaml` (rootDir `backend/`), auto-deploys `main`.
 - Production builds call the Render API (`VITE_API_URL` overrides); CORS is restricted via `ALLOWED_ORIGINS`.
 
-### Adding Neon Postgres (persistent data)
+### Database (Neon Postgres)
 
-Render's free filesystem is **ephemeral** - the SQLite demo DB reseeds on every deploy/restart.
-To persist bids and RFQs, set the `DATABASE_URL` env var on the Render service to a Neon
-Postgres connection string, then trigger a redeploy. No code changes are needed
-(`backend/app/database.py` switches to Postgres automatically).
+The Render service is connected to **Neon Postgres** through the `DATABASE_URL` env var, so RFQs,
+bids and the activity log persist across deploys and restarts. `backend/app/database.py` switches
+to Postgres automatically; SQLite remains the zero-config local fallback.
+
+To use another database, update `DATABASE_URL` on the Render service and redeploy. For Neon, use
+the **pooled** connection string (the `-pooler` host) — the app already sets `pool_pre_ping`
+and connection recycling for serverless Postgres.
 
 ## Run locally
 
