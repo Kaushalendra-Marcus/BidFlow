@@ -27,6 +27,24 @@ Built for the GoComet Full-Stack Intern assignment (FastAPI + React + Postgres).
 - **Details** — bids sorted with L1/L2/L3, charge breakdown, config card, full activity log with reasons
 - **Metrics** — total bids, avg bids/RFQ, active count (brief §4)
 
+## Live deployment
+
+| Service | URL |
+|---|---|
+| Web app | https://bid-flow-eta.vercel.app |
+| API | https://bidflow-api.onrender.com (`/docs`, `/api/health`) |
+
+- **Frontend** — Vercel, project root `frontend/`, auto-deploys `main`.
+- **Backend** — Render Docker web service from `render.yaml` (rootDir `backend/`), auto-deploys `main`.
+- Production builds call the Render API (`VITE_API_URL` overrides); CORS is restricted via `ALLOWED_ORIGINS`.
+
+### Adding Neon Postgres (persistent data)
+
+Render's free filesystem is **ephemeral** — the SQLite demo DB reseeds on every deploy/restart.
+To persist bids and RFQs, set the `DATABASE_URL` env var on the Render service to a Neon
+Postgres connection string, then trigger a redeploy. No code changes are needed
+(`backend/app/database.py` switches to Postgres automatically).
+
 ## Run locally
 
 ```bash
@@ -68,10 +86,12 @@ BidFlow/
     auction.py       # British-auction engine (pure, tested)
     routers/rfqs.py  # endpoints
   frontend/src/
-    pages/ListingPage.jsx  # hero + stats + cards + filters
-    pages/DetailsPage.jsx  # ranking table + timeline + bid form
-    components/      # Navbar, CreateRFQModal, BidForm, badges
-    api/client.js
+    pages/Dashboard.jsx      # stats, active auctions, ending soon, activity
+    pages/Auctions.jsx       # search, status/date filters, sort, countdowns
+    pages/AuctionDetail.jsx  # L1 card, countdown, ranking, extensions, timeline
+    pages/CreateRFQ.jsx      # sections + inline validation (X/Y/trigger)
+    components/ui.jsx        # shell, badges, dialogs, toasts, skeletons
+    api/client.js            # API base (Render in prod, Vite proxy in dev)
   docs/
     HLD.md + architecture.svg
     SCHEMA_DESIGN.md
