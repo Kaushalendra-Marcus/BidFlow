@@ -31,7 +31,7 @@ export default function Dashboard() {
   };
   useEffect(() => { load(); }, []);
 
-  const active = useMemo(() => rfqs.filter((r) => ["Active", "Upcoming"].includes(r.status) || displayStatus(r) === "Extended"), []);
+  const active = useMemo(() => rfqs.filter((r) => ["Active", "Upcoming"].includes(r.status) || displayStatus(r) === "Extended"), [rfqs]);
   const endingSoon = useMemo(() =>
     [...rfqs].filter((r) => ["Active", "Upcoming"].includes(r.status))
       .sort((a, b) => toDate(a.bid_close) - toDate(b.bid_close)).slice(0, 5), [rfqs]);
