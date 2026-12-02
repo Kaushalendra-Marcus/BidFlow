@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Users, Trophy } from "lucide-react";
 import { api } from "../api/client";
 import { Card, CardHeader, RankBadge, TableSkeleton, EmptyState, ErrorState } from "../components/ui";
-import { fmtMoney } from "../utils/format";
+import { fmtMoney, toDate } from "../utils/format";
 
 export default function Suppliers() {
   const [rfqs, setRfqs] = useState([]);
@@ -36,7 +36,7 @@ export default function Suppliers() {
         s.best = Math.min(s.best, b.total_amount);
         s.rfqs.add(d.reference_id);
         if (b.rank === 1) s.wins += 1;
-        if (!s.lastBid || new Date(b.created_at) > new Date(s.lastBid)) s.lastBid = b.created_at;
+        if (!s.lastBid || toDate(b.created_at) > toDate(s.lastBid)) s.lastBid = b.created_at;
       });
     });
     return Object.values(m)

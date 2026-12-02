@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Gavel, Radio, MousePointerClick, PiggyBank, ArrowRight, Inbox, Clock3 } from "lucide-react";
 import { api } from "../api/client";
 import { Card, CardHeader, StatCard, TableSkeleton, Skeleton, StatusBadge, Countdown, EmptyState, ErrorState } from "../components/ui";
-import { displayStatus, fmtMoney, fmtDateTime } from "../utils/format";
+import { displayStatus, fmtDateTime, fmtMoney, toDate } from "../utils/format";
 
 function savingsOf(rfq) {
   return null; // computed from detail bids where available
@@ -34,7 +34,7 @@ export default function Dashboard() {
   const active = useMemo(() => rfqs.filter((r) => ["Active", "Upcoming"].includes(r.status) || displayStatus(r) === "Extended"), []);
   const endingSoon = useMemo(() =>
     [...rfqs].filter((r) => ["Active", "Upcoming"].includes(r.status))
-      .sort((a, b) => new Date(a.bid_close) - new Date(b.bid_close)).slice(0, 5), [rfqs]);
+      .sort((a, b) => toDate(a.bid_close) - toDate(b.bid_close)).slice(0, 5), [rfqs]);
 
   const avgSavings = useMemo(() => {
     const vals = Object.values(details)
@@ -51,7 +51,7 @@ export default function Dashboard() {
   const recentEvents = useMemo(() => {
     const all = [];
     Object.values(details).forEach((d) => (d.events || []).forEach((e) => all.push({ ...e, rfq: d })));
-    return all.sort((a, b) => new Date(b.created_at) - new Date(a.created_at)).slice(0, 6);
+    return all.sort((a, b) => toDate(b.created_at) - toDate(a.created_at)).slice(0, 6);
   }, [details]);
 
   return (

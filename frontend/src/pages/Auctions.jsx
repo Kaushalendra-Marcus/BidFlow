@@ -3,7 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { Search, ArrowUpDown, Inbox, Plus } from "lucide-react";
 import { api } from "../api/client";
 import { Card, StatusBadge, Countdown, TableSkeleton, EmptyState, ErrorState } from "../components/ui";
-import { displayStatus, fmtMoney, fmtDateTime } from "../utils/format";
+import { displayStatus, fmtDateTime, fmtMoney, toDate } from "../utils/format";
 
 const STATUS_FILTERS = ["All", "Scheduled", "Active", "Extended", "Closed", "Force Closed"];
 
@@ -42,12 +42,12 @@ export default function Auctions() {
       out = out.filter((r) => r.title.toLowerCase().includes(s) || r.reference_id.toLowerCase().includes(s));
     }
     if (status !== "All") out = out.filter((r) => displayStatus(r) === status);
-    if (date) out = out.filter((r) => new Date(r.bid_close).toISOString().slice(0, 10) === date);
+    if (date) out = out.filter((r) => toDate(r.bid_close).toISOString().slice(0, 10) === date);
     switch (sort) {
       case "lowest_asc": out.sort((a, b) => (a.lowest_bid ?? Infinity) - (b.lowest_bid ?? Infinity)); break;
       case "lowest_desc": out.sort((a, b) => (b.lowest_bid ?? -Infinity) - (a.lowest_bid ?? -Infinity)); break;
-      case "close_desc": out.sort((a, b) => new Date(b.bid_close) - new Date(a.bid_close)); break;
-      default: out.sort((a, b) => new Date(a.bid_close) - new Date(b.bid_close));
+      case "close_desc": out.sort((a, b) => toDate(b.bid_close) - toDate(a.bid_close)); break;
+      default: out.sort((a, b) => toDate(a.bid_close) - toDate(b.bid_close));
     }
     return out;
   }, [rfqs, q, status, date, sort]);

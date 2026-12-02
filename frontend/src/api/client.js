@@ -1,4 +1,8 @@
-const BASE = "";
+// Production (Vercel) talks to the Render API directly; local dev uses the Vite proxy.
+// Override any time with VITE_API_URL.
+const BASE =
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.PROD ? "https://bidflow-api.onrender.com" : "");
 
 async function request(path, options = {}) {
   const res = await fetch(`${BASE}${path}`, {

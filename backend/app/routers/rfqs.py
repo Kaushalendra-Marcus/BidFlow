@@ -13,6 +13,11 @@ from ..auction import (
 router = APIRouter(prefix="/api", tags=["rfqs"])
 
 
+def _utc(dt):
+    """SQLite drops tzinfo on read. Re-attach UTC so clients never guess."""
+    return ensure_aware(dt) if dt is not None else None
+
+
 def rfq_to_list_out(rfq: models.RFQ, now=None) -> dict:
     now = now or datetime.now(timezone.utc)
     ranked = ranked_bids(rfq.bids)
@@ -21,11 +26,11 @@ def rfq_to_list_out(rfq: models.RFQ, now=None) -> dict:
         "id": rfq.id,
         "reference_id": rfq.reference_id,
         "title": rfq.title,
-        "bid_start": rfq.bid_start,
-        "bid_close": rfq.bid_close,
-        "bid_close_original": rfq.bid_close_original,
-        "forced_close": rfq.forced_close,
-        "pickup_date": rfq.pickup_date,
+        "bid_start": _utc(rfq.bid_start),
+        "bid_close": _utc(rfq.bid_close),
+        "bid_close_original": _utc(rfq.bid_close_original),
+        "forced_close": _utc(rfq.forced_close),
+        "pickup_date": _utc(rfq.pickup_date),
         "trigger_window_mins": rfq.trigger_window_mins,
         "extension_mins": rfq.extension_mins,
         "trigger_type": rfq.trigger_type,
@@ -55,7 +60,7 @@ def rfq_to_detail_out(rfq: models.RFQ, now=None) -> dict:
             "remarks": b.remarks or "",
             "rank": i,
             "is_l1": i == 1,
-            "created_at": b.created_at,
+            "created_at": _utc(b.created_at),
         })
     events_out = [
         {
@@ -63,9 +68,9 @@ def rfq_to_detail_out(rfq: models.RFQ, now=None) -> dict:
             "event_type": e.event_type,
             "message": e.message,
             "reason": e.reason,
-            "old_close": e.old_close,
-            "new_close": e.new_close,
-            "created_at": e.created_at,
+            "old_close": _utc(e.old_close),
+            "new_close": _utc(e.new_close),
+            "created_at": _utc(e.created_at),
         }
         for e in sorted(rfq.events, key=lambda x: x.created_at)
     ]

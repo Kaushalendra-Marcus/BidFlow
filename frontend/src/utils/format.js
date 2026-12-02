@@ -1,5 +1,15 @@
 /** Shared formatting + status helpers. */
 
+/** Parse API datetimes defensively: a naive ISO string from the server is UTC. */
+export function toDate(v) {
+  if (!v) return null;
+  if (v instanceof Date) return v;
+  const s = String(v);
+  // "2026-12-01T07:09:05.891762" (no zone) -> treat as UTC
+  const hasZone = /(Z|[+-]\d{2}:?\d{2})$/i.test(s);
+  return new Date(hasZone ? s : `${s}Z`);
+}
+
 export function displayStatus(rfq) {
   if (!rfq) return "—";
   if (rfq.status === "Upcoming") return "Scheduled";
@@ -19,7 +29,7 @@ export function fmtMoneyExact(v) {
 
 export function fmtDateTime(iso) {
   if (!iso) return "—";
-  const d = new Date(iso);
+  const d = toDate(iso);
   return d.toLocaleString("en-GB", {
     day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit",
     hour12: false,
@@ -28,14 +38,14 @@ export function fmtDateTime(iso) {
 
 export function fmtDate(iso) {
   if (!iso) return "—";
-  return new Date(iso).toLocaleDateString("en-GB", {
+  return toDate(iso).toLocaleDateString("en-GB", {
     day: "2-digit", month: "short", year: "numeric",
   });
 }
 
 export function msRemaining(targetIso, now = Date.now()) {
   if (!targetIso) return 0;
-  return new Date(targetIso).getTime() - now;
+  return toDate(targetIso).getTime() - now;
 }
 
 export function fmtCountdown(ms) {

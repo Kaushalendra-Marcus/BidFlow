@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Activity as ActivityIcon, Search } from "lucide-react";
 import { api } from "../api/client";
 import { Card, TableSkeleton, EmptyState, ErrorState } from "../components/ui";
-import { fmtDateTime } from "../utils/format";
+import { fmtDateTime, toDate } from "../utils/format";
 
 const TYPE_STYLE = {
   RFQ_CREATED: "bg-success-bg text-success border-emerald-200",
@@ -27,7 +27,7 @@ export default function ActivityLog() {
       const ds = await Promise.all(list.map((r) => api.getRfq(r.id).catch(() => null)));
       const all = [];
       ds.forEach((d) => { if (d) (d.events || []).forEach((e) => all.push({ ...e, ref: d.reference_id, rfqId: d.id, title: d.title })); });
-      all.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+      all.sort((a, b) => toDate(b.created_at) - toDate(a.created_at));
       setEvents(all);
     } catch (e) { setError(e.message); }
     finally { setLoading(false); }
