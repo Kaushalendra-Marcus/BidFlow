@@ -5,8 +5,8 @@
 
 ![Architecture](./architecture.svg)
 
-> Diagram source: [`docs/architecture.eraser`](./architecture.eraser) — paste it into
-> eraser.io (New File → Diagram as Code) to view/edit. Rectangles only, no icons.
+> Live Eraser diagram: [open in Eraser](https://app.eraser.io/workspace/04n4ePWHouhNccJOlCjF?diagram=_PKn6zyYlP-9whN1dXhk&layout=canvas)
+> Diagram source: [`docs/architecture.eraser`](./architecture.eraser) — rectangles only, no icons, no fill, no shadow.
 
 ## 1. Goals (from brief)
 
