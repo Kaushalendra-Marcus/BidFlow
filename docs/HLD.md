@@ -1,13 +1,5 @@
 # BidFlow - HLD (High-Level Design)
 
-> Simplified RFQ system with **British Auction**-style bidding: open undercutting,
-> auto-extension in the trigger window, and a hard forced close.
-
-![Architecture](./architecture.png)
-
-> Live Eraser diagram: [open in Eraser](https://app.eraser.io/workspace/04n4ePWHouhNccJOlCjF?diagram=pRXie3TP0OaT7jQjAWIO&layout=canvas)
-> Full layered view: Frontend → API → Engine → Data, plus the 5-step bid flow. Rectangles only, no icons, no fill, no shadow.
-
 ## 1. Goals (from brief)
 
 - Transparent, fair supplier competition
@@ -18,9 +10,9 @@
 
 ```
               ┌─────────────────┐      REST/JSON       ┌──────────────────┐     SQLAlchemy      ┌──────────────┐
-              │  React Frontend │ ───────────────────▶ │  FastAPI Backend │ ──────────────────▶ │   Postgres   │
-              │ Vite + Tailwind │ ◀─────────────────── │   auction.py     │ ◀────────────────── │ (SQLite demo)│
-              │ + lucide icons  │     polling 4–5s     │   engine         │                     └──────────────┘
+              │  React Frontend │ ───────────────────> │  FastAPI Backend │ ──────────────────> │   Postgres   │
+              │ Vite + Tailwind │ <─────────────────── │   auction.py     │ <────────────────── │ (SQLite demo)│
+              │ + lucide icons  │     polling 4 - 5s   │   engine         │                     └──────────────┘
               └─────────────────┘                      └──────────────────┘
 ```
 
