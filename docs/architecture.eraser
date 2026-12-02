@@ -1,33 +1,66 @@
-// BidFlow - RFQ British Auction (HLD)
-// Live diagram: https://app.eraser.io/workspace/04n4ePWHouhNccJOlCjF?diagram=_PKn6zyYlP-9whN1dXhk&layout=canvas
-// Rectangles only. No icons, no fill, no shadow.
+// BidFlow — RFQ British Auction (HLD)
+// Live freeform diagram: https://app.eraser.io/workspace/04n4ePWHouhNccJOlCjF?diagram=pRXie3TP0OaT7jQjAWIO&layout=canvas
+//
+// This diagram is freeform (absolute coordinates), not DSL.
+// Rectangles only. No icons, no fill, no shadow, no background colour.
+//
+// Layers:  Frontend  ->  API  ->  Engine  ->  Data
+// Panel:   Bid flow  (1 Validate -> 2 Rank -> 3 Window -> 4 Trigger -> 5 Extend)
 
-title BidFlow - RFQ British Auction (HLD)
-colorMode outline
-styleMode plain
-typeface clean
-connectorStyle straight
-textSize medium
-direction right
-
-// ---------- System layers ----------
-Browser [shape: rectangle, label: "Browser\nReact + Tailwind"]
-API [shape: rectangle, label: "FastAPI\n/api/rfqs"]
-Engine [shape: rectangle, label: "auction.py\nwindow X, extend Y"]
-DB [shape: rectangle, label: "Postgres\nrfqs, bids, events"]
-
-Browser > API: REST, poll 5s
-API > Engine: on every bid
-Engine > DB: extend close + log
-
-// ---------- Bid flow ----------
-Validate [shape: rectangle, label: "1. Validate\nforced > close"]
-Rank [shape: rectangle, label: "2. Rank\nby total"]
-Window [shape: rectangle, label: "3. In window?\n[close-X, close)"]
-Trigger [shape: rectangle, label: "4. Trigger?\na / b / c"]
-Extend [shape: rectangle, label: "5. Extend +Y\ncap at forced"]
-
-Validate > Rank
-Rank > Window
-Window > Trigger
-Trigger > Extend
+{
+  "title": "BidFlow — RFQ British Auction (HLD)",
+  "layers": [
+    {
+      "name": "Frontend — React + Tailwind",
+      "boxes": [
+        "Dashboard — stats + recent",
+        "Auctions list — status, lowest, close",
+        "Auction detail — ranking + activity",
+        "Create RFQ — start, close, forced",
+        "Bid form — freight + origin + dest"
+      ]
+    },
+    {
+      "name": "API — FastAPI",
+      "boxes": [
+        "POST /api/rfqs — create RFQ",
+        "GET /api/rfqs — list + status",
+        "GET /api/rfqs/{id} — detail + events",
+        "POST /api/rfqs/{id}/bids — place bid",
+        "GET /api/stats — metrics"
+      ]
+    },
+    {
+      "name": "Engine — auction.py",
+      "boxes": [
+        "compute_status — Upcoming / Active / Closed / Forced",
+        "ranked_bids — total asc, earliest tie",
+        "evaluate_trigger — a bid / b rank / c L1",
+        "extend close — min(close + Y, forced)"
+      ]
+    },
+    {
+      "name": "Data — Postgres",
+      "boxes": [
+        "rfqs — start, close, forced, X, Y, trigger",
+        "bids — carrier, charges, total, transit",
+        "auction_events — bid, extend, close"
+      ]
+    }
+  ],
+  "bidFlow": [
+    "1 Validate — forced > close",
+    "2 Rank — before / after",
+    "3 Window — close-X .. close",
+    "4 Trigger — a / b / c",
+    "5 Extend +Y — cap at forced"
+  ],
+  "style": {
+    "shape": "rectangle",
+    "icons": false,
+    "bgColor": "white",
+    "styleMode": "plain",
+    "groupBorderColor": "#cbd5e1",
+    "boxBorderColor": "#334155"
+  }
+}

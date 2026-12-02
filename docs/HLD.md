@@ -5,8 +5,8 @@
 
 ![Architecture](./architecture.svg)
 
-> Live Eraser diagram: [open in Eraser](https://app.eraser.io/workspace/04n4ePWHouhNccJOlCjF?diagram=_PKn6zyYlP-9whN1dXhk&layout=canvas)
-> Diagram source: [`docs/architecture.eraser`](./architecture.eraser) - rectangles only, no icons, no fill, no shadow.
+> Live Eraser diagram: [open in Eraser](https://app.eraser.io/workspace/04n4ePWHouhNccJOlCjF?diagram=pRXie3TP0OaT7jQjAWIO&layout=canvas)
+> Full layered view: Frontend → API → Engine → Data, plus the 5-step bid flow. Rectangles only, no icons, no fill, no shadow.
 
 ## 1. Goals (from brief)
 
